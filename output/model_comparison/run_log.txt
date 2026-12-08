@@ -1,0 +1,65 @@
+Loading data (same pipeline as lunar_thorium.py) ...
+  WAC_HAPKE_643NM_E350N0450: 5321x6840, 100.0% valid pixels
+  WAC_HAPKE_643NM_E350N1350: 5321x6840, 100.0% valid pixels
+  WAC_HAPKE_643NM_E350N2250: 5321x6840, 100.0% valid pixels
+  WAC_HAPKE_643NM_E350N3150: 5321x6840, 100.0% valid pixels
+  WAC_HAPKE_643NM_E350S0450: 5320x6840, 100.0% valid pixels
+  WAC_HAPKE_643NM_E350S1350: 5320x6840, 100.0% valid pixels
+  WAC_HAPKE_643NM_E350S2250: 5320x6840, 100.0% valid pixels
+  WAC_HAPKE_643NM_E350S3150: 5320x6840, 100.0% valid pixels
+Nearside 5600 | train 4500 (51 blocks) | test 1100 (13 blocks) | farside 5600
+
+Tuning with 5-fold spatial block CV on nearside training data ...
+  Random Forest     best CV RMSE 1.669  {'n_estimators': 200, 'max_features': 1, 'min_samples_leaf': 20}  (12s)
+  Extra Trees       best CV RMSE 1.663  {'n_estimators': 200, 'max_features': 2, 'min_samples_leaf': 5}  (9s)
+  CatBoost          best CV RMSE 1.680  {'iterations': 600, 'depth': 6, 'learning_rate': 0.03, 'l2_leaf_reg': 10}  (30s)
+  Gaussian Process  best CV RMSE 1.678  {'kernel_name': 'matern15'}  (109s)
+
+Refitting on all nearside and predicting farside ...
+
+Accuracy:
+             Region                  Model  MAE_ppm  RMSE_ppm      R2  Pearson_r  Bias_ppm
+Nearside test (20%)          Mean baseline    1.955     2.582  -0.168     -0.000    -0.980
+Nearside test (20%)          Random Forest    1.438     2.047   0.265      0.593    -0.700
+Nearside test (20%)            Extra Trees    1.439     2.061   0.256      0.583    -0.690
+Nearside test (20%)               CatBoost    1.441     2.060   0.256      0.578    -0.618
+Nearside test (20%)       Gaussian Process    1.452     2.078   0.243      0.570    -0.604
+Nearside test (20%) RF (original settings)    1.470     2.115   0.216      0.556    -0.610
+      Farside (all)          Mean baseline    1.960     2.063  -8.171      0.000     1.948
+      Farside (all)          Random Forest    0.661     0.826  -0.471      0.724     0.605
+      Farside (all)            Extra Trees    0.668     0.831  -0.489      0.712     0.608
+      Farside (all)               CatBoost    0.620     0.846  -0.540      0.643     0.517
+      Farside (all)       Gaussian Process    0.726     0.973  -1.040      0.453     0.601
+      Farside (all) RF (original settings)    0.671     0.920  -0.823      0.527     0.530
+
+Uncertainty vs actual error:
+             Region            Model                      Uncertainty_type  Spearman_unc_vs_abserr  Mean_unc_ppm  Coverage_1.96sigma
+Nearside test (20%)    Random Forest            tree spread (uncalibrated)                   0.419         0.664               0.574
+Nearside test (20%)      Extra Trees            tree spread (uncalibrated)                   0.420         0.641               0.582
+Nearside test (20%)         CatBoost bootstrap-ensemble std (uncalibrated)                   0.381         0.232               0.237
+Nearside test (20%) Gaussian Process       GP predictive std (model-based)                  -0.123         1.536               0.858
+      Farside (all)    Random Forest            tree spread (uncalibrated)                   0.461         0.472               0.539
+      Farside (all)      Extra Trees            tree spread (uncalibrated)                   0.414         0.513               0.681
+      Farside (all)         CatBoost bootstrap-ensemble std (uncalibrated)                   0.417         0.159               0.190
+      Farside (all) Gaussian Process       GP predictive std (model-based)                   0.067         1.775               0.992
+
+Mean |error| by uncertainty quintile (Q1 = least uncertain):
+Quantile                                   1       2       3       4       5
+Region              Model                                                   
+Farside (all)       CatBoost           0.380   0.373   0.479   0.778   1.090
+                    Extra Trees        0.445   0.495   0.550   0.772   1.080
+                    Gaussian Process   0.822   0.651   0.610   0.526   1.019
+                    Random Forest      0.425   0.462   0.544   0.778   1.096
+Nearside test (20%) CatBoost           0.522   1.376   1.723   1.636   1.946
+                    Extra Trees        0.494   1.339   1.610   1.830   1.923
+                    Gaussian Process   1.452   1.778   1.597   1.183   1.253
+                    Random Forest      0.569   1.225   1.695   1.793   1.907
+
+Making figures ...
+  saved output/model_comparison/farside_predicted_all_models.png
+  saved output/model_comparison/farside_uncertainty_all_models.png
+  saved output/model_comparison/farside_abs_error_all_models.png
+  saved output/model_comparison/nearside_test_actual_vs_predicted_all_models.png
+  saved output/model_comparison/nearside_test_actual_vs_predicted_rf.png
+  saved output/model_comparison/model_comparison.png
+  saved output/model_comparison/error_by_uncertainty_quintile.png

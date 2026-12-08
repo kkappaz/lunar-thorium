@@ -1,0 +1,11 @@
+.venv/
+data/
+__pycache__/
+
+# Word / PowerPoint drafts (keep private)
+*.docx
+*.pptx
+*.doc
+*.ppt
+~$*
+.DS_Store

@@ -1,0 +1,6 @@
+Model,Settings,Near_RMSE,Near_RMSE_sd,Near_R2,Near_R2_sd,Near_rho,Far_RMSE,Far_R2,Far_bias,Fold_RMSE_min,Fold_RMSE_max,Far_rho
+Mean baseline,,2.4110,0.0772,-0.1321,0.0735,,2.0633,-8.1709,1.9476,,,
+Random Forest,"{'n_estimators': 200, 'max_features': 1, 'min_samples_leaf': 50}",2.0147,0.1069,0.2082,0.0850,0.4612,0.8626,-0.6031,0.6675,1.1382,3.2205,0.4748
+Extra Trees,"{'n_estimators': 200, 'max_features': 2, 'min_samples_leaf': 20}",1.9893,0.0979,0.2283,0.0767,0.3433,0.9361,-0.8877,0.7910,1.2062,3.1450,0.2468
+CatBoost,"{'iterations': 600, 'depth': 4, 'learning_rate': 0.03, 'l2_leaf_reg': 10}",2.0429,0.1236,0.1853,0.1004,0.4194,0.8289,-0.4802,0.5239,1.1487,3.3595,0.3745
+Gaussian Process,{'kernel_name': 'rbf'},2.0222,0.1272,0.2015,0.1016,-0.1503,1.0425,-1.3412,0.6977,1.2232,3.3723,0.1730

@@ -1,0 +1,4 @@
+comparison,n_regions,r,mean_qiu,mean_other,mean_diff_qiu_minus_other
+50-70N vs Lemelin 2022,1800,0.9374,6.3447,7.0368,-0.6921
+50-70S vs Lemelin 2022,1800,0.9078,7.5768,7.4978,0.0790
+48-50N/S vs MI (+/-50 map),360,0.9626,7.8996,7.9926,-0.0931

@@ -1,0 +1,4 @@
+Validation,RMSE (ppm),R²,Fold RMSE range,Fold R² range,Pooled RMSE,Pooled R²
+Original single 80/20 split (20° blocks),2.12,0.22,one split only,one split only,n/a,n/a
+"Original blocks, repeated (20°, 0 km)",1.82 ± 0.29,0.27 ± 0.22,1.33–2.63,-0.50–0.64,1.84 ± 0.04,0.34 ± 0.03
+"Improved (40°, 150 km)",2.02 ± 0.48,-0.92 ± 3.77,1.22–3.39,-25.97–0.51,2.10 ± 0.12,0.14 ± 0.10

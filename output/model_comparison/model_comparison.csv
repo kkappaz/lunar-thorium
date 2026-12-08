@@ -1,0 +1,13 @@
+Region,Model,Tuned_params,MAE_ppm,RMSE_ppm,R2,Pearson_r,Bias_ppm,Uncertainty_type,Spearman_unc_vs_abserr,Mean_unc_ppm,Coverage_1.96sigma
+Nearside test (20%),Mean baseline,,1.9553,2.5820,-0.1683,-0.0000,-0.9800,,,,
+Nearside test (20%),Random Forest,"{'n_estimators': 200, 'max_features': 1, 'min_samples_leaf': 20}",1.4379,2.0473,0.2655,0.5931,-0.7001,tree spread (uncalibrated),0.4194,0.6645,0.5736
+Nearside test (20%),Extra Trees,"{'n_estimators': 200, 'max_features': 2, 'min_samples_leaf': 5}",1.4391,2.0611,0.2556,0.5835,-0.6900,tree spread (uncalibrated),0.4205,0.6410,0.5818
+Nearside test (20%),CatBoost,"{'iterations': 600, 'depth': 6, 'learning_rate': 0.03, 'l2_leaf_reg': 10}",1.4405,2.0599,0.2564,0.5783,-0.6181,bootstrap-ensemble std (uncalibrated),0.3811,0.2324,0.2373
+Nearside test (20%),Gaussian Process,{'kernel_name': 'matern15'},1.4524,2.0779,0.2434,0.5698,-0.6042,GP predictive std (model-based),-0.1225,1.5359,0.8582
+Nearside test (20%),RF (original settings),,1.4699,2.1150,0.2161,0.5555,-0.6097,,,,
+Farside (all),Mean baseline,,1.9602,2.0633,-8.1709,0.0000,1.9476,,,,
+Farside (all),Random Forest,"{'n_estimators': 200, 'max_features': 1, 'min_samples_leaf': 20}",0.6611,0.8263,-0.4709,0.7237,0.6048,tree spread (uncalibrated),0.4612,0.4717,0.5387
+Farside (all),Extra Trees,"{'n_estimators': 200, 'max_features': 2, 'min_samples_leaf': 5}",0.6683,0.8314,-0.4891,0.7118,0.6078,tree spread (uncalibrated),0.4144,0.5131,0.6809
+Farside (all),CatBoost,"{'iterations': 600, 'depth': 6, 'learning_rate': 0.03, 'l2_leaf_reg': 10}",0.6202,0.8456,-0.5404,0.6433,0.5172,bootstrap-ensemble std (uncalibrated),0.4175,0.1593,0.1896
+Farside (all),Gaussian Process,{'kernel_name': 'matern15'},0.7255,0.9731,-1.0401,0.4526,0.6006,GP predictive std (model-based),0.0674,1.7746,0.9920
+Farside (all),RF (original settings),,0.6714,0.9199,-0.8229,0.5273,0.5302,,,,

@@ -1,0 +1,52 @@
+  WAC_HAPKE_643NM_E350N0450: 5321x6840, 100.0% valid pixels
+  WAC_HAPKE_643NM_E350N1350: 5321x6840, 100.0% valid pixels
+  WAC_HAPKE_643NM_E350N2250: 5321x6840, 100.0% valid pixels
+  WAC_HAPKE_643NM_E350N3150: 5321x6840, 100.0% valid pixels
+  WAC_HAPKE_643NM_E350S0450: 5320x6840, 100.0% valid pixels
+  WAC_HAPKE_643NM_E350S1350: 5320x6840, 100.0% valid pixels
+  WAC_HAPKE_643NM_E350S2250: 5320x6840, 100.0% valid pixels
+  WAC_HAPKE_643NM_E350S3150: 5320x6840, 100.0% valid pixels
+Nearside regions: 5600, farside regions: 5600
+Test design: 40° blocks, 150 km gap, 5 folds; tuning repeats [100, 101], grading repeats 0-9
+
+=== 1. Tuning (nearside only, improved design) ===
+  Random Forest     best {'n_estimators': 200, 'max_features': 1, 'min_samples_leaf': 50}  RMSE 2.014  (15 s)
+  Extra Trees       best {'n_estimators': 200, 'max_features': 2, 'min_samples_leaf': 20}  RMSE 1.981  (10 s)
+  CatBoost          best {'iterations': 600, 'depth': 4, 'learning_rate': 0.03, 'l2_leaf_reg': 10}  RMSE 2.043  (36 s)
+  Gaussian Process  best {'kernel_name': 'rbf'}  RMSE 2.025  (66 s)
+
+=== 2. Nearside grading: 50 tests with the chosen settings ===
+  Random Forest     RMSE 2.015 ± 0.107  R² 0.208  uncertainty ρ 0.46  (6 s)
+  Extra Trees       RMSE 1.989 ± 0.098  R² 0.228  uncertainty ρ 0.34  (5 s)
+  CatBoost          RMSE 2.043 ± 0.124  R² 0.185  uncertainty ρ 0.42  (34 s)
+  Gaussian Process  RMSE 2.022 ± 0.127  R² 0.201  uncertainty ρ -0.15  (99 s)
+
+=== 3. Train on all nearside data, predict farside ===
+  predictions are final
+
+=== 4. Farside scores (farside thorium loaded only now) ===
+           Model  Near_RMSE  Near_RMSE_sd  Near_R2  Near_R2_sd  Near_rho  Far_RMSE  Far_R2  Far_bias  Fold_RMSE_min  Fold_RMSE_max  Far_rho
+   Mean baseline      2.411         0.077   -0.132       0.074       NaN     2.063  -8.171     1.948            NaN            NaN      NaN
+   Random Forest      2.015         0.107    0.208       0.085     0.461     0.863  -0.603     0.667          1.138          3.221    0.475
+     Extra Trees      1.989         0.098    0.228       0.077     0.343     0.936  -0.888     0.791          1.206          3.145    0.247
+        CatBoost      2.043         0.124    0.185       0.100     0.419     0.829  -0.480     0.524          1.149          3.359    0.374
+Gaussian Process      2.022         0.127    0.201       0.102    -0.150     1.042  -1.341     0.698          1.223          3.372    0.173
+
+Farside mean |error| by uncertainty quintile (Q1 = most confident, Q5 = least):
+           Model    Q1    Q2    Q3    Q4    Q5
+   Random Forest  0.47  0.49  0.58  0.83  1.17
+     Extra Trees  0.74  0.71  0.70  0.91  1.10
+        CatBoost  0.39  0.43  0.48  0.74  1.06
+Gaussian Process  0.83  0.65  0.63  0.62  1.24
+
+Main model (Random Forest, {'n_estimators': 200, 'max_features': 1, 'min_samples_leaf': 50}):
+  farside mean predicted 2.18 vs measured 1.52 ppm; max predicted 6.47 vs measured 5.04 ppm
+  mean uncertainty south of 20°S 0.68 ppm vs farther north 0.23 ppm
+  nearside held-out: mean predicted 3.39 vs measured 3.46; regions measured ≥ 6 ppm: mean predicted 4.16 vs measured 7.75
+
+Making maps ...
+  saved output/spatial_cv/fig1_nearside_measured_vs_heldout_predicted.png
+  saved output/spatial_cv/fig2_farside_measured_vs_predicted.png
+  saved output/spatial_cv/fig3_farside_uncertainty_vs_error.png
+
+Done in 6.0 min. Farside thorium was used only for the final scores.

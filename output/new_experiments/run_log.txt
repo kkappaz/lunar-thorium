@@ -1,0 +1,81 @@
+  WAC_HAPKE_643NM_E350N0450: 5321x6840, 100.0% valid pixels
+  WAC_HAPKE_643NM_E350N1350: 5321x6840, 100.0% valid pixels
+  WAC_HAPKE_643NM_E350N2250: 5321x6840, 100.0% valid pixels
+  WAC_HAPKE_643NM_E350N3150: 5321x6840, 100.0% valid pixels
+  WAC_HAPKE_643NM_E350S0450: 5320x6840, 100.0% valid pixels
+  WAC_HAPKE_643NM_E350S1350: 5320x6840, 100.0% valid pixels
+  WAC_HAPKE_643NM_E350S2250: 5320x6840, 100.0% valid pixels
+  WAC_HAPKE_643NM_E350S3150: 5320x6840, 100.0% valid pixels
+Regions: nearside 5600, farside 5600 (dropped 0 with missing inputs)
+
+=== A. Which direction works? nearside -> farside vs farside -> nearside ===
+                                         Test  RMSE_ppm  MAE_ppm  MAPE_pct  WAPE_pct      R2  Bias_ppm
+Nearside fair test (train & test on nearside)     2.014    1.442    47.091    41.617   0.208    -0.080
+  Farside fair test (train & test on farside)     0.426    0.297    19.707    19.613   0.608    -0.005
+                          Nearside -> farside     0.864    0.712    53.894    46.921  -0.607     0.668
+                          Farside -> nearside     2.705    1.774    37.518    51.198  -0.423    -1.692
+           Baseline: nearside mean -> farside     2.063    1.960   165.605   129.248  -8.171     1.948
+           Baseline: farside mean -> nearside     2.989    2.007    42.297    57.933  -0.738    -1.948
+
+  Farside measured thorium tops out at 5.04 ppm; 23% of nearside regions are above that.
+  Farside -> nearside: max prediction 2.79 ppm; regions measured > 5.0 ppm: mean predicted 2.04 vs measured 6.94
+  Farside -> nearside, regions measured <= 5.0 ppm: RMSE 1.18 ppm, MAPE 28%
+  saved output/new_experiments/A1_reverse_nearside_measured_vs_predicted.png
+  saved output/new_experiments/A2_reverse_nearside_uncertainty_vs_error.png
+  saved output/new_experiments/A3_farside_fair_test_heldout.png
+  saved new_experiments/A4_direction_scatter.png
+  saved new_experiments/A5_error_ppm_and_percent.png
+  saved output/new_experiments/B0_input_map_crust.png
+  saved output/new_experiments/B0_input_map_feo.png
+  saved output/new_experiments/B0_input_map_basin.png
+
+=== B. Add each new input, one at a time ===
+  Kaguya inputs use the +/-50 deg area: nearside 4000, farside 4000 regions
+  WAC 321 nm                   nearside test ΔRMSE -0.014  Δ%err  -0.1 | near→far ΔRMSE +0.044 Δ%err  +3.0 | far→near ΔRMSE -0.051  (6 s)
+  WAC 360 nm                   nearside test ΔRMSE -0.011  Δ%err  -0.1 | near→far ΔRMSE +0.045 Δ%err  +2.7 | far→near ΔRMSE -0.052  (5 s)
+  WAC 415 nm                   nearside test ΔRMSE -0.009  Δ%err  -0.1 | near→far ΔRMSE +0.045 Δ%err  +2.7 | far→near ΔRMSE -0.049  (4 s)
+  WAC 566 nm                   nearside test ΔRMSE -0.009  Δ%err  -0.0 | near→far ΔRMSE +0.053 Δ%err  +3.0 | far→near ΔRMSE -0.053  (5 s)
+  WAC 604 nm                   nearside test ΔRMSE -0.009  Δ%err  -0.1 | near→far ΔRMSE +0.046 Δ%err  +2.8 | far→near ΔRMSE -0.052  (7 s)
+  WAC 689 nm                   nearside test ΔRMSE -0.011  Δ%err  -0.2 | near→far ΔRMSE +0.046 Δ%err  +2.6 | far→near ΔRMSE -0.053  (5 s)
+  Ratio 321/415 (Ti)           nearside test ΔRMSE -0.055  Δ%err  -2.5 | near→far ΔRMSE +0.090 Δ%err +12.0 | far→near ΔRMSE +0.004  (4 s)
+  Ratio 415/689                nearside test ΔRMSE -0.036  Δ%err  +0.0 | near→far ΔRMSE +0.037 Δ%err  +4.2 | far→near ΔRMSE -0.020  (4 s)
+  Ratio 566/689                nearside test ΔRMSE -0.059  Δ%err  -0.3 | near→far ΔRMSE -0.020 Δ%err  +2.2 | far→near ΔRMSE -0.047  (6 s)
+  Relief (elev. spread)        nearside test ΔRMSE -0.017  Δ%err  -0.2 | near→far ΔRMSE +0.004 Δ%err  +2.3 | far→near ΔRMSE -0.023  (4 s)
+  Slope spread                 nearside test ΔRMSE -0.015  Δ%err  +0.1 | near→far ΔRMSE +0.026 Δ%err  +3.0 | far→near ΔRMSE -0.025  (4 s)
+  Slope at 0.5 km              nearside test ΔRMSE -0.009  Δ%err  +0.2 | near→far ΔRMSE +0.017 Δ%err  +1.6 | far→near ΔRMSE -0.005  (4 s)
+  Crustal thickness (GRAIL)    nearside test ΔRMSE -0.058  Δ%err  -0.5 | near→far ΔRMSE +0.047 Δ%err  +7.9 | far→near ΔRMSE -0.015  (4 s)
+  Plagioclase (Kaguya)*        nearside test ΔRMSE -0.032  Δ%err  -0.7 | near→far ΔRMSE -0.071 Δ%err  -6.9 | far→near ΔRMSE -0.141  (4 s)
+  FeO (Kaguya)*                nearside test ΔRMSE -0.035  Δ%err  -0.8 | near→far ΔRMSE -0.072 Δ%err  -7.2 | far→near ΔRMSE -0.137  (4 s)
+  Maturity OMAT (Kaguya)*      nearside test ΔRMSE -0.113  Δ%err  -1.9 | near→far ΔRMSE +0.022 Δ%err  +3.0 | far→near ΔRMSE -0.082  (4 s)
+  Basin ejecta index           nearside test ΔRMSE -0.026  Δ%err  -0.4 | near→far ΔRMSE +0.127 Δ%err +14.8 | far→near ΔRMSE +0.133  (4 s)
+  Distance to nearest basin    nearside test ΔRMSE -0.038  Δ%err  -0.1 | near→far ΔRMSE -0.015 Δ%err  +4.6 | far→near ΔRMSE +0.061  (4 s)
+  Distance to Imbrium          nearside test ΔRMSE -0.466  Δ%err -15.4 | near→far ΔRMSE -0.294 Δ%err -16.1 | far→near ΔRMSE +0.121  (4 s)
+
+=== C1. Groups of inputs ===
+                    Input set  NearCV_RMSE_ppm  NearCV_MAPE_pct  N2F_RMSE_ppm  N2F_MAPE_pct  F2N_RMSE_ppm  F2N_MAPE_pct
+            Original 3 inputs            2.059           47.640         0.864        53.894         2.705        37.518
+    + all WAC colors & ratios            2.001           45.227         1.039        71.200         2.569        35.432
+              + all roughness            2.064           47.553         0.920        56.421         2.715        37.675
+   + paper layers (no Kaguya)            1.570           31.499         0.636        44.166         2.877        40.781
+     + everything (no Kaguya)            1.508           29.825         0.666        44.690         2.834        39.646
+ Original 3 inputs (|lat|<50)            2.171           47.625         0.888        65.733         2.842        38.620
++ all paper layers (|lat|<50)            1.640           32.557         0.537        39.848         2.813        38.969
+      + everything (|lat|<50)            1.585           31.589         0.568        41.017         2.812        39.038
+
+=== C2. Forward selection by the fair NEARSIDE test (|lat|<70, no Kaguya) ===
+  step 1: best addition Distance to Imbrium (nearside test RMSE 1.594, gain +0.466)
+  step 2: best addition Ratio 566/689 (nearside test RMSE 1.578, gain +0.016)
+  step 3: best addition WAC 689 nm (nearside test RMSE 1.470, gain +0.108)
+  step 4: best addition Crustal thickness (GRAIL) (nearside test RMSE 1.483, gain -0.013)
+  gain < 0.01 ppm -> stop
+ Step               Added  NearCV_RMSE_ppm  NearCV_MAPE_pct  N2F_RMSE_ppm  N2F_MAPE_pct  F2N_RMSE_ppm  F2N_MAPE_pct
+    0 (original 3 inputs)            2.059           47.640         0.864        53.894         2.705        37.518
+    1     dist_imbrium_km            1.594           32.235         0.570        37.792         2.826        40.308
+    2       ratio_566_689            1.578           33.088         0.585        40.664         2.826        40.365
+    3          refl_689nm            1.470           28.400         0.546        35.736         2.795        39.997
+  saved new_experiments/B1_one_input_at_a_time_rmse.png
+  saved new_experiments/B2_one_input_at_a_time_percent.png
+  saved output/new_experiments/C3_farside_original_vs_selected_inputs.png
+  saved output/new_experiments/C4_reverse_original_vs_selected_inputs.png
+
+Done in 7.4 min.

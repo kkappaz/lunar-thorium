@@ -1,0 +1,7 @@
+input,group,d_RMSE_ppm,d_MAPE_pct
+Distance to Imbrium,One input added,-0.2886,-15.8551
+FeO,One input added,-0.0322,-4.8973
+Plagioclase,One input added,-0.0077,-1.7321
+Crustal thickness,One input added,0.0571,8.9809
+Ejecta index,One input added,0.1420,15.2267
+All 5 together,Combined,-0.3182,-15.7985

@@ -1,0 +1,7 @@
+input,pole,polar_50_52_mean,MI_48_50_mean,seam_diff,seam_r_across_lon,MI_neighbour_rows_diff,MI_neighbour_rows_r
+feo_wt,north,7.5905,7.7227,-0.1321,0.9171,-0.2966,0.9224
+feo_wt,south,7.8168,8.2626,-0.4458,0.8957,-0.1694,0.9021
+omat,north,0.4075,0.1708,0.2367,0.3680,0.0003,0.7006
+omat,south,0.4101,0.1699,0.2402,0.5610,0.0036,0.8393
+plagioclase_wt,north,0.7233,0.7683,-0.0450,0.9333,0.0148,0.9286
+plagioclase_wt,south,0.7011,0.7390,-0.0379,0.9046,0.0060,0.9096

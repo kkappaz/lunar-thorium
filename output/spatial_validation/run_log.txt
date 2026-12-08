@@ -1,0 +1,79 @@
+  WAC_HAPKE_643NM_E350N0450: 5321x6840, 100.0% valid pixels
+  WAC_HAPKE_643NM_E350N1350: 5321x6840, 100.0% valid pixels
+  WAC_HAPKE_643NM_E350N2250: 5321x6840, 100.0% valid pixels
+  WAC_HAPKE_643NM_E350N3150: 5321x6840, 100.0% valid pixels
+  WAC_HAPKE_643NM_E350S0450: 5320x6840, 100.0% valid pixels
+  WAC_HAPKE_643NM_E350S1350: 5320x6840, 100.0% valid pixels
+  WAC_HAPKE_643NM_E350S2250: 5320x6840, 100.0% valid pixels
+  WAC_HAPKE_643NM_E350S3150: 5320x6840, 100.0% valid pixels
+
+=== 1. Audit of the original nearside 80/20 split ===
+Block size: 20° lat × 20° lon = 606 km north-south; east-west 606 km at the equator, 390 km at 50°.
+Blocks: 64 total (48 full blocks of 100 regions, 16 partial blocks of 50 regions at the ±60–70° edges).
+Split: 4500 train regions in 51 blocks, 1100 test regions in 13 blocks (one random split, GroupShuffleSplit seed 42).
+Test blocks (lat range, lon range, mean Th):
+   -70..-60°N   -40..-20°E   50 regions  1.46 ppm
+   -60..-40°N   -20.. +0°E  100 regions  1.46 ppm
+   -40..-20°N   -40..-20°E  100 regions  3.22 ppm
+   -40..-20°N    +0..+20°E  100 regions  2.29 ppm
+   -20.. +0°N   -20.. +0°E  100 regions  8.04 ppm
+   -20.. +0°N   +20..+40°E  100 regions  2.30 ppm
+    +0..+20°N    +0..+20°E  100 regions  4.48 ppm
+   +20..+40°N   -20.. +0°E  100 regions  6.51 ppm
+   +20..+40°N    +0..+20°E  100 regions  5.36 ppm
+   +40..+60°N    +0..+20°E  100 regions  5.26 ppm
+   +60..+70°N   -60..-40°E   50 regions  4.55 ppm
+   +60..+70°N   -20.. +0°E   50 regions  5.53 ppm
+   +60..+70°N   +20..+40°E   50 regions  4.15 ppm
+Test blocks sharing an edge or corner with a training block: 13 of 13
+Mean Th: train 3.27 ppm, test 4.25 ppm. High-Th (≥3.5 ppm, PKT-like) regions: 34% of train, 55% of test.
+
+Distance from each test region to the nearest training region (centre to centre):
+  min 22 km, median 114 km, max 371 km
+  (min is below one region width because east-west spacing shrinks with latitude: 2° × cos(69°) = 22 km)
+  ≤   62 km: 34.4% of test regions  -- directly adjacent (shares an edge)
+  ≤  141 km: 66.7% of test regions  -- LP footprints overlap (< region width 61 + FWHM 80 km)
+  ≤  300 km: 97.6% of test regions  -- within 300 km
+
+For comparison, farside regions to the nearest nearside region (lat/lon only, no thorium):
+  min 238 km, median 1186 km, max 2809 km
+
+Original single split, reproduced: RMSE 2.115 ppm, R² 0.216
+
+=== 2. Spatial autocorrelation (nearside only) ===
+Correlation of neighbouring regions (~30 km apart): thorium 0.87, residual 0.65
+Residual correlation at 141 km: 0.57; at 606 km (original block width): 0.29
+Range (correlation first < 0.1): thorium 1650 km, residual 1350 km
+
+=== 3. Improved validation design (fixed by rule, before any CV scores) ===
+Buffer = footprint-overlap distance 141 km, rounded up -> 150 km
+Block size = candidate closest to the residual range 1350 km (with ≥ 15 blocks) -> 40° (1213 km)
+Repeated CV: 5 folds × 10 repeats; block grid origin and block-to-fold assignment re-randomized each repeat.
+Note: a buffer equal to the full residual range (~1350 km) is not usable here; the nearside is only ~4852 km wide, so it would remove most training data.
+
+=== 4. Repeated spatial-block cross-validation ===
+  Original blocks, repeated (20°, 0 km)  RMSE 1.820 ± 0.291  R² +0.267 ± 0.217  (16 s)
+  Improved (40°, 150 km)                 RMSE 2.019 ± 0.482  R² -0.922 ± 3.767  (16 s)
+  Sweep: 10°, 150 km                     RMSE 1.895 ± 0.185  R² +0.270 ± 0.128  (13 s)
+  Sweep: 20°, 150 km                     RMSE 1.925 ± 0.317  R² +0.176 ± 0.276  (15 s)
+  Sweep: 30°, 150 km                     RMSE 2.050 ± 0.425  R² -0.543 ± 1.635  (16 s)
+  Sweep: 40°, 0 km                       RMSE 1.923 ± 0.447  R² -0.760 ± 3.559  (16 s)
+  Sweep: 40°, 300 km                     RMSE 2.119 ± 0.506  R² -1.133 ± 4.092  (15 s)
+  Sweep: 40°, 600 km                     RMSE 2.284 ± 0.565  R² -1.619 ± 5.206  (13 s)
+
+Original vs improved (mean ± SD across folds):
+                              Validation  RMSE (ppm)           R² Fold RMSE range  Fold R² range Pooled RMSE   Pooled R²
+Original single 80/20 split (20° blocks)        2.12         0.22  one split only one split only         n/a         n/a
+   Original blocks, repeated (20°, 0 km) 1.82 ± 0.29  0.27 ± 0.22       1.33–2.63     -0.50–0.64 1.84 ± 0.04 0.34 ± 0.03
+                  Improved (40°, 150 km) 2.02 ± 0.48 -0.92 ± 3.77       1.22–3.39    -25.97–0.51 2.10 ± 0.12 0.14 ± 0.10
+
+Pooled out-of-fold scores (all nearside regions predicted once per repeat; SD across repeats):
+  Original blocks, repeated (20°, 0 km)  RMSE 1.845 ± 0.041   R² 0.338 ± 0.030   mean training size 4480
+  Improved (40°, 150 km)                 RMSE 2.100 ± 0.121   R² 0.140 ± 0.101   mean training size 4005
+
+Making figures ...
+  saved spatial_validation/nearside_split_map.png
+  saved spatial_validation/autocorrelation.png
+  saved spatial_validation/original_vs_improved_cv.png
+
+Done in 131 s. Farside thorium was never loaded.

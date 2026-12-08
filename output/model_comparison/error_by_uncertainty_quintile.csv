@@ -1,0 +1,9 @@
+Region,Model,Q1,Q2,Q3,Q4,Q5
+Farside (all),CatBoost,0.3800,0.3733,0.4792,0.7780,1.0905
+Farside (all),Extra Trees,0.4450,0.4951,0.5504,0.7716,1.0796
+Farside (all),Gaussian Process,0.8222,0.6506,0.6100,0.5262,1.0185
+Farside (all),Random Forest,0.4248,0.4623,0.5443,0.7779,1.0962
+Nearside test (20%),CatBoost,0.5222,1.3757,1.7227,1.6356,1.9465
+Nearside test (20%),Extra Trees,0.4944,1.3393,1.6096,1.8299,1.9226
+Nearside test (20%),Gaussian Process,1.4515,1.7775,1.5968,1.1833,1.2527
+Nearside test (20%),Random Forest,0.5695,1.2250,1.6948,1.7933,1.9068

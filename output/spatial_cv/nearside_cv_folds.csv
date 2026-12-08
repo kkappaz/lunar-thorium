@@ -1,0 +1,201 @@
+Model,repeat,fold,n_train,RMSE_ppm,R2
+Random Forest,0,0,4162,1.3428,-1.2839
+Random Forest,0,1,4161,1.8935,-1.3063
+Random Forest,0,2,3841,3.2205,-0.1755
+Random Forest,0,3,3815,1.7101,0.2424
+Random Forest,0,4,4085,1.9520,0.3329
+Random Forest,1,0,3667,3.0965,-0.2144
+Random Forest,1,1,3935,2.0163,0.2568
+Random Forest,1,2,4072,1.4601,0.3946
+Random Forest,1,3,4104,1.7611,-0.5110
+Random Forest,1,4,4152,1.8723,-3.3920
+Random Forest,2,0,3908,1.6517,0.4056
+Random Forest,2,1,3902,1.8549,0.3793
+Random Forest,2,2,3705,2.0250,0.3538
+Random Forest,2,3,4259,2.0755,-0.0222
+Random Forest,2,4,4060,1.7332,0.1788
+Random Forest,3,0,3970,2.4581,-0.0053
+Random Forest,3,1,3877,1.2945,-0.1649
+Random Forest,3,2,3910,2.1107,0.2127
+Random Forest,3,3,4262,1.1382,-2.5321
+Random Forest,3,4,3948,2.2390,0.0143
+Random Forest,4,0,4396,1.6398,-21.2416
+Random Forest,4,1,3871,1.6721,-1.1552
+Random Forest,4,2,4012,1.3601,0.0388
+Random Forest,4,3,4060,2.1877,-0.1180
+Random Forest,4,4,4119,3.2063,-0.2925
+Random Forest,5,0,3883,2.6224,0.2270
+Random Forest,5,1,4007,1.7907,-0.0102
+Random Forest,5,2,3958,2.0724,0.1676
+Random Forest,5,3,4078,1.4271,-2.0513
+Random Forest,5,4,4098,1.7834,0.2659
+Random Forest,6,0,4007,1.5796,0.2176
+Random Forest,6,1,3795,1.8428,0.1411
+Random Forest,6,2,3993,1.9670,-1.2985
+Random Forest,6,3,3767,2.6446,0.1253
+Random Forest,6,4,4021,1.6335,0.4518
+Random Forest,7,0,3844,2.3181,-0.0900
+Random Forest,7,1,4034,1.9888,0.4390
+Random Forest,7,2,3858,1.8456,0.1316
+Random Forest,7,3,4422,1.4428,-1.9260
+Random Forest,7,4,3841,1.7664,0.4005
+Random Forest,8,0,4227,1.2997,-1.1321
+Random Forest,8,1,4094,1.5453,0.3261
+Random Forest,8,2,3779,2.3773,-0.1729
+Random Forest,8,3,4145,1.2126,0.6018
+Random Forest,8,4,3872,2.6357,0.1737
+Random Forest,9,0,4176,1.7358,0.2118
+Random Forest,9,1,4150,1.6893,0.4176
+Random Forest,9,2,4177,1.8258,0.3940
+Random Forest,9,3,3821,1.7280,-1.8564
+Random Forest,9,4,3955,2.6524,0.0944
+Extra Trees,0,0,4162,1.3452,-1.2923
+Extra Trees,0,1,4161,1.7927,-1.0672
+Extra Trees,0,2,3841,3.1289,-0.1096
+Extra Trees,0,3,3815,1.6752,0.2729
+Extra Trees,0,4,4085,1.9634,0.3251
+Extra Trees,1,0,3667,3.1093,-0.2245
+Extra Trees,1,1,3935,1.9535,0.3023
+Extra Trees,1,2,4072,1.4372,0.4135
+Extra Trees,1,3,4104,1.6784,-0.3725
+Extra Trees,1,4,4152,1.8176,-3.1390
+Extra Trees,2,0,3908,1.6517,0.4056
+Extra Trees,2,1,3902,1.8713,0.3683
+Extra Trees,2,2,3705,2.0005,0.3693
+Extra Trees,2,3,4259,2.0309,0.0212
+Extra Trees,2,4,4060,1.6543,0.2519
+Extra Trees,3,0,3970,2.5254,-0.0611
+Extra Trees,3,1,3877,1.2073,-0.0132
+Extra Trees,3,2,3910,2.0898,0.2282
+Extra Trees,3,3,4262,1.2062,-2.9669
+Extra Trees,3,4,3948,2.1788,0.0666
+Extra Trees,4,0,4396,1.6357,-21.1308
+Extra Trees,4,1,3871,1.5836,-0.9332
+Extra Trees,4,2,4012,1.3053,0.1148
+Extra Trees,4,3,4060,2.2033,-0.1341
+Extra Trees,4,4,4119,3.1450,-0.2436
+Extra Trees,5,0,3883,2.5900,0.2459
+Extra Trees,5,1,4007,1.7838,-0.0025
+Extra Trees,5,2,3958,2.0445,0.1898
+Extra Trees,5,3,4078,1.4116,-1.9856
+Extra Trees,5,4,4098,1.7430,0.2988
+Extra Trees,6,0,4007,1.5389,0.2574
+Extra Trees,6,1,3795,1.7864,0.1929
+Extra Trees,6,2,3993,1.9162,-1.1813
+Extra Trees,6,3,3767,2.6783,0.1029
+Extra Trees,6,4,4021,1.6637,0.4314
+Extra Trees,7,0,3844,2.2723,-0.0475
+Extra Trees,7,1,4034,2.0070,0.4286
+Extra Trees,7,2,3858,1.8263,0.1497
+Extra Trees,7,3,4422,1.4344,-1.8921
+Extra Trees,7,4,3841,1.7765,0.3936
+Extra Trees,8,0,4227,1.2855,-1.0859
+Extra Trees,8,1,4094,1.5163,0.3512
+Extra Trees,8,2,3779,2.3673,-0.1630
+Extra Trees,8,3,4145,1.2221,0.5955
+Extra Trees,8,4,3872,2.5724,0.2130
+Extra Trees,9,0,4176,1.6581,0.2809
+Extra Trees,9,1,4150,1.6942,0.4142
+Extra Trees,9,2,4177,1.8395,0.3848
+Extra Trees,9,3,3821,1.6444,-1.5867
+Extra Trees,9,4,3955,2.6446,0.0997
+CatBoost,0,0,4162,1.4473,-1.6533
+CatBoost,0,1,4161,1.9454,-1.4345
+CatBoost,0,2,3841,3.3595,-0.2791
+CatBoost,0,3,3815,1.6901,0.2600
+CatBoost,0,4,4085,1.8618,0.3931
+CatBoost,1,0,3667,3.1337,-0.2438
+CatBoost,1,1,3935,2.0133,0.2589
+CatBoost,1,2,4072,1.5390,0.3274
+CatBoost,1,3,4104,1.9511,-0.8546
+CatBoost,1,4,4152,2.0042,-4.0323
+CatBoost,2,0,3908,1.6916,0.3766
+CatBoost,2,1,3902,1.8786,0.3633
+CatBoost,2,2,3705,1.9687,0.3891
+CatBoost,2,3,4259,2.2287,-0.1788
+CatBoost,2,4,4060,1.7097,0.2009
+CatBoost,3,0,3970,2.3973,0.0438
+CatBoost,3,1,3877,1.3821,-0.3279
+CatBoost,3,2,3910,2.1636,0.1727
+CatBoost,3,3,4262,1.1487,-2.5974
+CatBoost,3,4,3948,2.3739,-0.1080
+CatBoost,4,0,4396,1.7228,-23.5500
+CatBoost,4,1,3871,1.8129,-1.5333
+CatBoost,4,2,4012,1.4005,-0.0191
+CatBoost,4,3,4060,2.1403,-0.0701
+CatBoost,4,4,4119,3.1679,-0.2617
+CatBoost,5,0,3883,2.6397,0.2168
+CatBoost,5,1,4007,1.7952,-0.0153
+CatBoost,5,2,3958,2.0825,0.1594
+CatBoost,5,3,4078,1.5260,-2.4893
+CatBoost,5,4,4098,1.8411,0.2177
+CatBoost,6,0,4007,1.6411,0.1555
+CatBoost,6,1,3795,1.9120,0.0753
+CatBoost,6,2,3993,2.0377,-1.4667
+CatBoost,6,3,3767,2.5736,0.1716
+CatBoost,6,4,4021,1.5871,0.4825
+CatBoost,7,0,3844,2.3232,-0.0949
+CatBoost,7,1,4034,1.9859,0.4406
+CatBoost,7,2,3858,1.8473,0.1300
+CatBoost,7,3,4422,1.5086,-2.1989
+CatBoost,7,4,3841,1.7642,0.4020
+CatBoost,8,0,4227,1.3276,-1.2246
+CatBoost,8,1,4094,1.5817,0.2940
+CatBoost,8,2,3779,2.3651,-0.1608
+CatBoost,8,3,4145,1.2400,0.5836
+CatBoost,8,4,3872,2.7198,0.1201
+CatBoost,9,0,4176,1.6909,0.2521
+CatBoost,9,1,4150,1.6710,0.4302
+CatBoost,9,2,4177,1.7647,0.4339
+CatBoost,9,3,3821,1.7834,-2.0424
+CatBoost,9,4,3955,2.6234,0.1141
+Gaussian Process,0,0,4162,1.5291,-1.9620
+Gaussian Process,0,1,4161,1.8818,-1.2779
+Gaussian Process,0,2,3841,3.3723,-0.2889
+Gaussian Process,0,3,3815,1.6221,0.3183
+Gaussian Process,0,4,4085,1.8367,0.4094
+Gaussian Process,1,0,3667,3.1029,-0.2195
+Gaussian Process,1,1,3935,1.9073,0.3349
+Gaussian Process,1,2,4072,1.5926,0.2797
+Gaussian Process,1,3,4104,1.9163,-0.7890
+Gaussian Process,1,4,4152,1.9424,-3.7269
+Gaussian Process,2,0,3908,1.6610,0.3989
+Gaussian Process,2,1,3902,1.9112,0.3411
+Gaussian Process,2,2,3705,1.9702,0.3882
+Gaussian Process,2,3,4259,2.1257,-0.0723
+Gaussian Process,2,4,4060,1.6228,0.2801
+Gaussian Process,3,0,3970,2.3382,0.0903
+Gaussian Process,3,1,3877,1.3335,-0.2360
+Gaussian Process,3,2,3910,2.0776,0.2372
+Gaussian Process,3,3,4262,1.2232,-3.0796
+Gaussian Process,3,4,3948,2.3248,-0.0626
+Gaussian Process,4,0,4396,1.7595,-24.6067
+Gaussian Process,4,1,3871,1.7974,-1.4901
+Gaussian Process,4,2,4012,1.3812,0.0088
+Gaussian Process,4,3,4060,2.1024,-0.0326
+Gaussian Process,4,4,4119,3.0880,-0.1989
+Gaussian Process,5,0,3883,2.8103,0.1122
+Gaussian Process,5,1,4007,1.8450,-0.0725
+Gaussian Process,5,2,3958,2.0864,0.1563
+Gaussian Process,5,3,4078,1.4424,-2.1173
+Gaussian Process,5,4,4098,1.8241,0.2321
+Gaussian Process,6,0,4007,1.6139,0.1833
+Gaussian Process,6,1,3795,1.8739,0.1119
+Gaussian Process,6,2,3993,2.0534,-1.5048
+Gaussian Process,6,3,3767,2.5843,0.1648
+Gaussian Process,6,4,4021,1.5539,0.5039
+Gaussian Process,7,0,3844,2.3173,-0.0894
+Gaussian Process,7,1,4034,1.9413,0.4654
+Gaussian Process,7,2,3858,1.7529,0.2166
+Gaussian Process,7,3,4422,1.5066,-2.1904
+Gaussian Process,7,4,3841,1.7847,0.3880
+Gaussian Process,8,0,4227,1.3498,-1.2997
+Gaussian Process,8,1,4094,1.5853,0.2907
+Gaussian Process,8,2,3779,2.3333,-0.1299
+Gaussian Process,8,3,4145,1.2673,0.5650
+Gaussian Process,8,4,3872,2.7024,0.1313
+Gaussian Process,9,0,4176,1.6155,0.3173
+Gaussian Process,9,1,4150,1.6307,0.4573
+Gaussian Process,9,2,4177,1.7538,0.4408
+Gaussian Process,9,3,3821,1.7376,-1.8882
+Gaussian Process,9,4,3955,2.5577,0.1579

@@ -1,0 +1,7 @@
+Test,RMSE_ppm,MAE_ppm,MAPE_pct,WAPE_pct,R2,Bias_ppm,RMSE_sd,MAPE_sd,Unc_vs_error_rho
+Nearside fair test (train & test on nearside),2.0145,1.4417,47.0906,41.6173,0.2084,-0.0796,0.1067,1.6470,
+Farside fair test (train & test on farside),0.4264,0.2975,19.7073,19.6133,0.6079,-0.0048,0.0143,0.4382,
+Nearside -> farside,0.8638,0.7116,53.8942,46.9213,-0.6073,0.6682,,,0.4771
+Farside -> nearside,2.7047,1.7736,37.5183,51.1984,-0.4234,-1.6921,,,0.4786
+Baseline: nearside mean -> farside,2.0633,1.9602,165.6051,129.2479,-8.1709,1.9476,,,
+Baseline: farside mean -> nearside,2.9887,2.0069,42.2965,57.9328,-0.7381,-1.9476,,,

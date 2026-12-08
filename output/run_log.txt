@@ -1,0 +1,47 @@
+Loading LOLA elevation/slope ...
+Loading LROC WAC reflectance ...
+  WAC_HAPKE_643NM_E350N0450: 5321x6840, 100.0% valid pixels
+  WAC_HAPKE_643NM_E350N1350: 5321x6840, 100.0% valid pixels
+  WAC_HAPKE_643NM_E350N2250: 5321x6840, 100.0% valid pixels
+  WAC_HAPKE_643NM_E350N3150: 5321x6840, 100.0% valid pixels
+  WAC_HAPKE_643NM_E350S0450: 5320x6840, 100.0% valid pixels
+  WAC_HAPKE_643NM_E350S1350: 5320x6840, 100.0% valid pixels
+  WAC_HAPKE_643NM_E350S2250: 5320x6840, 100.0% valid pixels
+  WAC_HAPKE_643NM_E350S3150: 5320x6840, 100.0% valid pixels
+
+Valid 2x2-deg regional samples: nearside 5600, farside 5600
+Features: ['elevation_km', 'slope_deg', 'reflectance_643nm']   (lat/lon used only for alignment and splitting)
+Train: 4500 regions in 51 blocks | Test: 1100 regions in 13 blocks (20% of nearside)
+
+Agreement between predicted and measured thorium:
+               Region             Model  MAE_ppm  RMSE_ppm      R2  Pearson_r  Bias_ppm  Kappa_qw
+Nearside held-out 20%     Mean baseline    1.955     2.582  -0.168     -0.000    -0.980     0.000
+Nearside held-out 20% RF elevation only    1.797     2.486  -0.083      0.293    -0.827     0.286
+Nearside held-out 20%   RF all features    1.470     2.115   0.216      0.556    -0.610     0.527
+        Farside (all)     Mean baseline    1.960     2.063  -8.171      0.000     1.948     0.000
+        Farside (all) RF elevation only    0.813     1.151  -1.855      0.270     0.509     0.319
+        Farside (all)   RF all features    0.671     0.920  -0.823      0.527     0.530     0.307
+Kappa: quadratic-weighted Cohen's kappa on Th classes <1.5, 1.5-3.5, >=3.5 ppm (mean baseline has kappa 0 by construction).
+
+Uncertainty proxy vs |error| (Spearman rho): nearside test 0.47, farside 0.47
+NOTE: tree spread is an UNCALIBRATED proxy, not a confidence interval.
+Feature importances (final model): {'reflectance_643nm': 0.58, 'elevation_km': 0.253, 'slope_deg': 0.167}
+  saved output/farside_predictions.csv
+
+Making figures ...
+  saved output/fig1_summary_nearside_actual_farside_predicted.png
+  saved output/fig2_farside_actual_vs_predicted.png
+  saved output/fig3_farside_uncertainty_and_error.png
+  saved output/farside_actual.png
+  saved output/farside_predicted.png
+  saved output/farside_uncertainty.png
+  saved output/farside_abs_error.png
+
+Data sources:
+  Thorium : https://pds-geosciences.wustl.edu/missions/lunarp/reduced/thoriumhd.txt
+  LOLA    : https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_16.img (+.lbl)
+  WAC     : https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/MDR/WAC_HAPKE/<tile>.IMG for 8 tiles
+Limitations:
+  * Study area limited to |lat| < 70 deg (WAC Hapke tile coverage); 80-100 deg limb zone excluded.
+  * LP thorium is a smoothed ~45 km-footprint product; 2-deg regions still share some signal with their neighbours.
+  * Uncertainty proxy is uncalibrated; it measures tree disagreement, not error.

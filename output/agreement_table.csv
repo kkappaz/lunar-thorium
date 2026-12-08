@@ -1,0 +1,7 @@
+Region,Model,MAE_ppm,RMSE_ppm,R2,Pearson_r,Bias_ppm,Kappa_qw
+Nearside held-out 20%,Mean baseline,1.9553,2.5820,-0.1683,-0.0000,-0.9800,0.0000
+Nearside held-out 20%,RF elevation only,1.7971,2.4863,-0.0833,0.2929,-0.8271,0.2858
+Nearside held-out 20%,RF all features,1.4699,2.1150,0.2161,0.5555,-0.6097,0.5267
+Farside (all),Mean baseline,1.9602,2.0633,-8.1709,0.0000,1.9476,0.0000
+Farside (all),RF elevation only,0.8133,1.1512,-1.8549,0.2703,0.5093,0.3187
+Farside (all),RF all features,0.6714,0.9199,-0.8229,0.5273,0.5302,0.3068

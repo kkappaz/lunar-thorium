@@ -1,0 +1,17 @@
+Design,Region,Model,RMSE_ppm,MAPE_pct,WAPE_pct
+"Original (20° blocks, 1 test)",Nearside test (20%),Mean baseline,2.582,50.267,45.989
+"Original (20° blocks, 1 test)",Nearside test (20%),Random Forest,2.047,32.369,33.819
+"Original (20° blocks, 1 test)",Nearside test (20%),Extra Trees,2.061,32.175,33.849
+"Original (20° blocks, 1 test)",Nearside test (20%),CatBoost,2.060,32.555,33.881
+"Original (20° blocks, 1 test)",Nearside test (20%),Gaussian Process,2.078,32.857,34.160
+"Original (20° blocks, 1 test)",Farside (all),Mean baseline,2.063,165.608,129.250
+"Original (20° blocks, 1 test)",Farside (all),Random Forest,0.826,50.127,43.589
+"Original (20° blocks, 1 test)",Farside (all),Extra Trees,0.831,50.721,44.067
+"Original (20° blocks, 1 test)",Farside (all),CatBoost,0.846,45.391,40.893
+"Original (20° blocks, 1 test)",Farside (all),Gaussian Process,0.973,58.152,47.836
+"Fair (40° blocks, 150 km gap)",Farside (all),Mean baseline,2.063,165.604,129.247
+"Fair (40° blocks, 150 km gap)",Farside (all),Random Forest,0.863,53.688,46.778
+"Fair (40° blocks, 150 km gap)",Farside (all),Extra Trees,0.936,65.230,54.791
+"Fair (40° blocks, 150 km gap)",Farside (all),CatBoost,0.829,45.710,40.826
+"Fair (40° blocks, 150 km gap)",Farside (all),Gaussian Process,1.042,64.551,52.243
+"Fair (40° blocks, 150 km gap)",Nearside held out (avg of 10 repeats),Random Forest,1.980,46.605,41.090
